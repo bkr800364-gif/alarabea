@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <title>معرض الخطوط العربية</title>
+    <meta name="claude:search"
+        content="معرض احترافي لمعاينة أكثر من خمسين خط عربي من خطوط جوجل: اكتب نصاً وقارنه بين الخطوط، تحكم في الحجم والوزن والتباعد واللون، احفظ مفضلتك، وانسخ كود CSS. شبيه بـ Google Fonts وWhatFont.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&family=Readex+Pro:wght@300..700&family=El+Messiri:wght@500..700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="wrap">
+        <header class="top">
+            <div class="logo" role="img" aria-label="معرض الخطوط العربية"><svg viewBox="0 0 56 56" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" style="stop-color:var(--accent)" />
+                            <stop offset="1" style="stop-color:color-mix(in srgb,var(--accent) 55%,#000)" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="56" height="56" rx="16" fill="url(#lg)" />
+                    <path d="M14 27c0 12 8 17 17 17 9 0 13-6 13-14 0-4-1-7-3-10" fill="none" stroke="var(--accent-ink)"
+                        stroke-width="5" stroke-linecap="round" />
+                    <circle cx="28" cy="16" r="4" fill="var(--gold)" />
+                    <path d="M12 50h32" stroke="var(--accent-ink)" stroke-opacity=".45" stroke-width="2"
+                        stroke-linecap="round" />
+                </svg>
+                <div class="w"><strong>معرض الخطوط العربية</strong><em>ARABIC FONTS GALLERY</em></div>
+            </div>
+            <div class="hdr-tools">
+                <div class="pal" id="pal" role="group" aria-label="لوحة الألوان"></div><button class="chip" id="theme"
+                    type="button">الوضع الداكن</button>
+            </div>
+        </header>
+        <section class="hero">
+            <h1>جرّب نصك بكل الخطوط العربية</h1>
+            <p>اكتب أي نص وقارن بين أشهر الخطوط العربية في مكان واحد، ثم انسخ كود الخط الذي اخترته وضعه في موقعك.</p>
+            <div class="stats"><span><b id="nAll">0</b>خطاً</span><span><b>6</b>تصنيفات</span><span><b id="nFav">0</b>في
+                    المفضلة</span></div>
+        </section>
+
+        <div class="bar">
+            <div class="box">
+                <div class="bh"><span>النص التجريبي</span><span id="cnt"></span></div>
+                <textarea id="text" aria-label="النص"
+                    placeholder="اكتب النص هنا">بسم الله الرحمن الرحيم — الخط العربي فنٌّ يجمع الجمال والمعنى</textarea>
+                <div class="tools">
+                    <div class="ctl">
+                        <div class="cl"><label for="size">حجم الخط</label><output id="sizeV">34</output></div><input
+                            type="range" id="size" min="16" max="120" value="34">
+                    </div>
+                    <div class="ctl">
+                        <div class="cl"><label for="weight">سماكة الخط</label><output id="weightV">400</output></div>
+                        <input type="range" id="weight" min="100" max="900" step="100" value="400">
+                    </div>
+                    <div class="ctl">
+                        <div class="cl"><label for="lh">تباعد الأسطر</label><output id="lhV">1.5</output></div><input
+                            type="range" id="lh" min="1" max="2.4" step="0.1" value="1.5">
+                    </div>
+                    <div class="ctl">
+                        <div class="cl"><span>لون النص</span></div>
+                        <div class="sw" id="sw"><input type="color" id="color" aria-label="لون مخصص" title="لون مخصص">
+                        </div>
+                    </div>
+                    <div class="ctl">
+                        <div class="cl"><span>المحاذاة</span></div>
+                        <div class="seg" role="group" aria-label="المحاذاة">
+                            <button type="button" data-al="right" aria-pressed="true" aria-label="يمين"
+                                title="يمين"><svg viewBox="0 0 16 16">
+                                    <path d="M3 4h11M7 8h7M5 12h9" />
+                                </svg></button>
+                            <button type="button" data-al="center" aria-pressed="false" aria-label="وسط"
+                                title="وسط"><svg viewBox="0 0 16 16">
+                                    <path d="M3 4h10M5 8h6M4 12h8" />
+                                </svg></button>
+                            <button type="button" data-al="left" aria-pressed="false" aria-label="يسار"
+                                title="يسار"><svg viewBox="0 0 16 16">
+                                    <path d="M2 4h11M2 8h7M2 12h9" />
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="ctl">
+                        <div class="cl"><span>طريقة العرض</span></div>
+                        <div class="seg" role="group" aria-label="العرض">
+                            <button type="button" data-view="grid" aria-pressed="true" aria-label="شبكة"
+                                title="شبكة"><svg viewBox="0 0 16 16">
+                                    <rect x="2" y="2" width="5" height="5" rx="1" />
+                                    <rect x="9" y="2" width="5" height="5" rx="1" />
+                                    <rect x="2" y="9" width="5" height="5" rx="1" />
+                                    <rect x="9" y="9" width="5" height="5" rx="1" />
+                                </svg></button>
+                            <button type="button" data-view="list" aria-pressed="false" aria-label="قائمة"
+                                title="قائمة"><svg viewBox="0 0 16 16">
+                                    <rect x="2" y="2" width="12" height="4" rx="1" />
+                                    <rect x="2" y="10" width="12" height="4" rx="1" />
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="ctl">
+                        <div class="cl"><span>&nbsp;</span></div><button class="btn alt" id="reset" type="button">إعادة
+                            الضبط</button>
+                    </div>
+                </div>
+            </div>
+            <div class="fbar">
+                <div class="search"><svg viewBox="0 0 20 20" aria-hidden="true">
+                        <circle cx="9" cy="9" r="6" />
+                        <path d="M14 14l4 4" />
+                    </svg><input type="search" id="q" placeholder="ابحث باسم الخط…" aria-label="بحث"></div>
+                <div class="cats" id="cats" role="group" aria-label="تصنيف الخطوط"></div>
+            </div>
+            <div class="presets" id="presets"><span>جرّب نصاً جاهزاً</span></div>
+        </div>
+
+        <section class="detail" aria-live="polite">
+            <div class="dhead">
+                <h2 id="dName"></h2>
+                <button class="btn" id="cName" type="button"><svg viewBox="0 0 16 16">
+                        <rect x="5" y="5" width="9" height="9" rx="2" />
+                        <path d="M3 11V4a1 1 0 011-1h7" />
+                    </svg>انسخ الاسم</button>
+                <button class="btn alt" id="cCss" type="button" title="انسخ كود CSS"><svg viewBox="0 0 16 16">
+                        <path d="M6 4L2 8l4 4M10 4l4 4-4 4" />
+                    </svg>CSS</button>
+                <button class="btn alt" id="cLink" type="button" title="انسخ رابط Google Fonts"><svg
+                        viewBox="0 0 16 16">
+                        <path d="M7 9a3 3 0 004 0l2-2a3 3 0 00-4-4L8 4M9 7a3 3 0 00-4 0L3 9a3 3 0 004 4l1-1" />
+                    </svg>رابط الخط</button>
+            </div>
+            <div class="pv">
+                <div class="big" id="dBig"></div>
+                <div class="hint"><svg viewBox="0 0 16 16">
+                        <path d="M3 13l1-4 7-7 3 3-7 7z" />
+                    </svg>انقر على النص لتعديله مباشرة، وحرّك المؤشر فوقه ليتوهّج</div>
+            </div>
+            <div class="glyphs" id="glyphs"></div>
+        </section>
+
+        <p class="count" id="count"></p>
+        <div class="grid" id="grid"></div>
+        <footer>
+            <div class="credit"><span class="mono" aria-hidden="true">ب</span>
+                <div class="who"><small>تصميم وتطوير</small><strong>بكر العزومي</strong></div>
+            </div>
+            <p>جميع الخطوط مفتوحة المصدر من Google Fonts وفق ترخيص OFL، ويمكن استخدامها مجاناً في المشاريع الشخصية
+                والتجارية.</p>
+        </footer>
+    </div>
+    <button class="up" id="up" type="button" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى"><svg
+            viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="ring" cx="24" cy="24" r="21" />
+            <path class="arr" d="M24 33V16M16.5 23.5L24 16l7.5 7.5" />
+        </svg></button>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
